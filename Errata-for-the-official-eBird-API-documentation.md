@@ -2,7 +2,7 @@ There are a number of gaps and errors in the
 [official documentation](https://documenter.getpostman.com/view/664302/S1ENwy59?version=latest#intro) 
 for the eBird API.
 
-The example cURL commands all assume you have an API Key (it's easy to (apply)[https://ebird.org/api/keygen]) 
+The example cURL commands all assume you have an API Key (it's easy to [apply](https://ebird.org/api/keygen)) 
 and you have set it as an environment variable in your shell, e.g 
 
 ```bash
