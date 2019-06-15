@@ -23,8 +23,14 @@ documentation and this page can be honourably retired ;)
 1. Supports locale but not mentioned in documentation.
 
    It looks like only the first two letters of a locale are considered. For
-   example giving an invalid locale, fr_GB still returns the species common
-   names in French.
+   example giving an invalid locale, fr_XX still returns the species common
+   names in French:
+
+   ```sh
+   curl --location --request GET https://ebird.org/ws2.0/data/obs/PT-11/recent?locale=fr_XX --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
+   ```
+   It is not clear if the first two letters are used for any locale or only 
+   when the the full locale is not supported.
 
 2. States r (location) code can ONLY be used if the code the URL is also a
    location code. This is not correct. The following API call works
