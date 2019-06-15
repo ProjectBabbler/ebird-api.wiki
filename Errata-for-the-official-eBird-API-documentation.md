@@ -30,13 +30,13 @@ documentation and this page can be honourably retired ;)
    location code. This is not correct. The following API call works
 
    ```sh
-   curl --location--request GET https://ebird.org/ws2.0/data/obs/PT-11/recent?r=L1552824 --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
+   curl --location --request GET https://ebird.org/ws2.0/data/obs/PT-11/recent?r=L1552824 --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
    ```
 
    You can also add a list of regions or even countries
 
    ```sh
-   curl --location--request GET https://ebird.org/ws2.0/data/obs/PT-11/recent?r=PT-01,PT-02 --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
+   curl --location --request GET https://ebird.org/ws2.0/data/obs/PT-11/recent?r=PT-01,PT-02 --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
    ```
      
    If the r parameter is given, the code in the url is ignored.
@@ -54,13 +54,65 @@ documentation and this page can be honourably retired ;)
 6. You cannot mix codes of different "levels",
 
    ```sh
-   curl --location--request GET https://ebird.org/ws2.0/data/obs/PT/recent?r=PT,PT-2 --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
+   curl --location --request GET https://ebird.org/ws2.0/data/obs/PT/recent?r=PT,PT-2 --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
    ```
 
    returns an error. This is not documented.
 
 7. The documentation states that up to 10 locations can be specified. The API
    calls work just fine with more than 10 locations.
+
+   ```python
+   import os
+
+   from ebird.api import get_observations, get_hotspot
+
+   key = os.environ['EBIRD_API_KEY']
+
+   # Generate the codes for the first 20 subnational regions  of Portgual
+   regions = ['PT-%02d' % code for code in range(1, 21)]
+
+   records = get_observations(key, regions, back=30, detail='full')
+
+   locations = set()
+   found = set()
+
+   # Get the list of location ids from the records
+   # Skip locations that are private.
+
+   for record in records:
+       if not record['locationPrivate']:
+           locations.add(record['locId'])
+
+   # Get the details of each location and extract the 
+   # subnational1 region codes
+
+   for location in locations:
+       info = get_hotspot(key, location)
+       found.add(info['subnational1Code'])
+
+   print(sorted(found))
+   ```
+   This scripts takes a long time to run since we are fetching all 
+   observations for almost the entire country. When the results 
+   are printed we get the following:
+
+   ```python
+   ['PT-01', 'PT-02', 'PT-03', 'PT-04', 'PT-05', 
+    'PT-06', 'PT-07', 'PT-08', 'PT-09', 'PT-10',
+    'PT-11', 'PT-12', 'PT-13', 'PT-14', 'PT-15', 
+    'PT-16', 'PT-17', 'PT-18', 'PT-20']
+   ```
+   Notice that there is no 'PT-19' since there is no region with that
+   code. That brings up to the next issue:
+
+8. Invalid region codes are ignored.
+
+   If there is no region with a given code an empty list is returned.
+
+   ```sh
+   curl --location --request GET https://ebird.org/ws2.0/data/obs/PT-19/recent --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
+   ```
 
 ### GET Recent notable observations in a region
 
@@ -70,13 +122,13 @@ documentation and this page can be honourably retired ;)
    location code. This is not correct. The following API call works
 
    ```sh
-   curl --location--request GET https://ebird.org/ws2.0/data/obs/PT-11/recent/notable?r=L1552824 --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
+   curl --location --request GET https://ebird.org/ws2.0/data/obs/PT-11/recent/notable?r=L1552824 --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
    ```
 
    You can also add a list of regions or countries
 
    ```sh
-   curl --location--request GET https://ebird.org/ws2.0/data/obs/PT-11/recent/notable?r=PT-01,PT-02 --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
+   curl --location --request GET https://ebird.org/ws2.0/data/obs/PT-11/recent/notable?r=PT-01,PT-02 --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
    ```
  
    If the r parameter is given the code in the url is ignored.
@@ -95,7 +147,7 @@ documentation and this page can be honourably retired ;)
 6. You cannot mix codes of different "levels",
 
    ```sh
-   curl --location--request GET https://ebird.org/ws2.0/data/obs/PT/recent/notable?r=PT,PT-2 --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
+   curl --location --request GET https://ebird.org/ws2.0/data/obs/PT/recent/notable?r=PT,PT-2 --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
    ```
    
    returns an error. This is not documented.
@@ -111,13 +163,13 @@ documentation and this page can be honourably retired ;)
    location code. This is not correct. The following API call works
 
    ```sh
-   curl --location--request GET https://ebird.org/ws2.0/data/obs/PT-11/recent/houspa?r=L1552824 --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
+   curl --location --request GET https://ebird.org/ws2.0/data/obs/PT-11/recent/houspa?r=L1552824 --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
    ```
 
    You can also add a list of regions or countries
 
    ```sh
-   curl --location--request GET https://ebird.org/ws2.0/data/obs/PT-11/recent/houspa?r=PT-01,PT-02 --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
+   curl --location --request GET https://ebird.org/ws2.0/data/obs/PT-11/recent/houspa?r=PT-01,PT-02 --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
    ```
    
    If the r parameter is given the code in the url is ignored.
@@ -136,7 +188,7 @@ documentation and this page can be honourably retired ;)
 6. You cannot mix codes of different "levels",
 
    ```sh
-   curl --location--request GET https://ebird.org/ws2.0/data/obs/PT/recent/houspa?r=PT,PT-2 --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
+   curl --location --request GET https://ebird.org/ws2.0/data/obs/PT/recent/houspa?r=PT,PT-2 --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
    ```
    
    returns an error. This is not documented.
@@ -164,7 +216,7 @@ documentation and this page can be honourably retired ;)
 2. The dist parameter does not appear to be respected. The following request:
 
    ```sh
-   curl --location--request GET "https://ebird.org/ws2.0/data/nearest/geo/recent/barswa?lat=38.76&lng=-9.09&back=1&dist=10" --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
+   curl --location --request GET "https://ebird.org/ws2.0/data/nearest/geo/recent/barswa?lat=38.76&lng=-9.09&back=1&dist=10" --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
    ```
 
    Returns records from Spain, Canada, USA, Poland, etc. etc.
@@ -184,13 +236,13 @@ documentation and this page can be honourably retired ;)
    location code. This is not correct. The following API call works
 
    ```sh
-   curl --location--request GET https://ebird.org/ws2.0/data/obs/PT-11/historic/2019/05/26?r=L1552824 --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
+   curl --location --request GET https://ebird.org/ws2.0/data/obs/PT-11/historic/2019/05/26?r=L1552824 --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
    ```
    
    You can also add a list of regions or even countries
 
    ```sh
-   curl --location--request GET https://ebird.org/ws2.0/data/obs/PT-11/historic/2019/05/26?r=PT-01,PT-02 --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
+   curl --location --request GET https://ebird.org/ws2.0/data/obs/PT-11/historic/2019/05/26?r=PT-01,PT-02 --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
    ```
    
    If the r parameter is given the code in the url is ignored.
@@ -256,7 +308,7 @@ documentation and this page can be honourably retired ;)
    species so you cannot use:
 
    ```sh
-   curl --location--request GET https://ebird.org/ws2.0/ref/taxonomy/ebird?cat=species&species=horlar --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
+   curl --location --request GET https://ebird.org/ws2.0/ref/taxonomy/ebird?cat=species&species=horlar --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
    ```
 
 ### GET Taxonomic forms
