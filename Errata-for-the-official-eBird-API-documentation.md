@@ -358,6 +358,29 @@ documentation and this page can be honourably retired ;)
 1. There is no documentation for this API call apart from listing the API key
    header.
 
+2. If you pass in the locId for a private location then an HTTP Gone (410) error
+   is raised. This is not documented.
+
+   ```sh
+   curl -I --location --request GET https://ebird.org/ws2.0/ref/hotspot/info/L2635259 --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
+   ```
+   The -I argument reports and errors:
+   ```sh
+   HTTP/1.1 410 Gone
+   Date: Sat, 15 Jun 2019 19:28:28 GMT
+   Server: Apache
+   Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+   Content-Length: 0
+   Expires: 0
+   Pragma: no-cache
+   Vary: Accept-Encoding
+   X-Content-Type-Options: nosniff
+   X-Frame-Options: DENY
+   X-Xss-Protection: 1; mode=block
+   ```
+   This contradicts the behaviour of other API requests where no information is returned
+   usually an empty list.
+
 ### GET Region info
 
 1. The region code could be more explicit: country, subnational1 or subnational2 code.
