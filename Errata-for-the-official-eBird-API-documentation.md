@@ -9,9 +9,9 @@ and you have set it as an environment variable in your shell, e.g
 export EBIRD_API_KEY=gnjeo3253ne
 ```
 That way you can just cut and paste the commands here with no modification.
-
-IMPORTANT: As of 2019-06-15 this page is incomplete not all of the commands
-have been checked.
+For some API end-points python scripts to illustrate the more complex situations.
+The use the ebird-api however the scripts are stand-alone and can be run either
+by saving them to a file or pasting them into a python shell.
 
 Eventually we hope that all the issues raised here will be used to fix the 
 documentation and this page can be honourably retired ;) 
@@ -364,7 +364,7 @@ documentation and this page can be honourably retired ;)
    ```sh
    curl -I --location --request GET https://ebird.org/ws2.0/ref/hotspot/info/L2635259 --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
    ```
-   The -I argument reports and errors:
+   The -I argument reports any errors:
    ```sh
    HTTP/1.1 410 Gone
    Date: Sat, 15 Jun 2019 19:28:28 GMT
