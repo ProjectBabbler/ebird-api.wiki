@@ -44,20 +44,17 @@ documentation and this page can be honourably retired ;)
    ```sh
    curl --location --request GET https://ebird.org/ws2.0/data/obs/PT-11/recent?r=PT-01,PT-02 --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
    ```
-     
-   If the r parameter is given, the code in the url is ignored.
+   
+   NOTE: If the r parameter is given, the code in the url is ignored.
 
-3. If the region code or location code does not match an existing value then it
-   is ignored. No error is reported.
-
-4. The response format is JSON but this is not mentioned. The example shows JSON
+3. The response format is JSON but this is not mentioned. The example shows JSON
    data returned but since other API calls support JSON or CSV it is probably
    worth explicitly saying only JSON is returned.
 
-5. The 'detail' query parameter is supported but not documented. Records can be
+4. The 'detail' query parameter is supported but not documented. Records can be
    returned in either 'simple' or 'full' form.
 
-6. You cannot mix codes of different "levels",
+5. You cannot mix codes of different "levels",
 
    ```sh
    curl --location --request GET https://ebird.org/ws2.0/data/obs/PT/recent?r=PT,PT-2 --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
@@ -65,7 +62,7 @@ documentation and this page can be honourably retired ;)
 
    returns an error. This is not documented.
 
-7. The documentation states that up to 10 locations can be specified. The API
+6. The documentation states that up to 10 locations can be specified. The API
    calls work just fine with more than 10 locations.
 
    ```python
@@ -112,7 +109,7 @@ documentation and this page can be honourably retired ;)
    Notice that there is no 'PT-19' since there is no region with that
    code. That brings up to the next issue:
 
-8. Invalid region codes are ignored.
+7. Invalid region codes are ignored.
 
    If there is no region with a given code an empty list is returned.
 
