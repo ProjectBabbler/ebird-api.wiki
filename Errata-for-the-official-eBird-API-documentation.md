@@ -29,8 +29,8 @@ convenience in case you want to change them to areas you know.
 Each of the end-points are considered in isolation. Many of the issues are 
 shared by several end-points, e.g. the locale query parameter for all the
 data/obs end-points. It's tedious to have to present the same problem 
-repeatedly bit for a given end-point there is an explicit list of issues 
-that should be fixed. That's much easier to deal with.
+repeatedly but that means for a given end-point there is an explicit list of 
+issues that should be fixed. That's much easier to deal with.
 
 Eventually we hope that all the issues raised here will be used to fix the 
 documentation and this page can be honourably retired ;)
