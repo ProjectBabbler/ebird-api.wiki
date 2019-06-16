@@ -1,20 +1,82 @@
 There are a number of gaps and errors in the 
 [official documentation](https://documenter.getpostman.com/view/664302/S1ENwy59?version=latest#intro) 
-for the eBird API.
+for the eBird API. Each of the API end-points are presented here in the same 
+order as in the official documentation. For each end-point there is a list
+of the things that need to be improved in the documentation. Occasionally
+there is, what appears to be, an actual error in the API. However these are
+treated as documentation issues since only the API developers can really 
+know for sure.
 
-The example cURL commands all assume you have an API Key (it's easy to [apply](https://ebird.org/api/keygen)) 
-and you have set it as an environment variable in your shell, e.g 
+The shell and python scripts, that demonstrate the various issues listed 
+below, assume you have the following environment variables set:
 
-```bash
+```sh
 export EBIRD_API_KEY=gnjeo3253ne
-```
-That way you can just cut and paste the commands here with no modification.
-For some API end-points python scripts to illustrate the more complex situations.
-The use the ebird-api however the scripts are stand-alone and can be run either
-by saving them to a file or pasting them into a python shell.
+export EBIRD_COUNTRY=PT
+export EBIRD_REGION1=PT-11
+export EBIRD_REGION2=PT-12
+export EBIRD_REGION2=PT-13
+export EBIRD_HOTSPOT=L1552824
+```  
+
+That way you can simply cut and paste the commands into your (bash) shell or 
+python session (ipython works best for this) with needing to make any changes.
+
+The API key is just random characters. You will need to [apply](https://ebird.org/api/keygen) 
+to get your own. The variables for country and regions are just added as a
+convenience in case you want to change them to areas you know.
+
+Each of the end-points are considered in isolation. Many of the issues are 
+shared by several end-points, e.g. the locale query parameter for all the
+data/obs end-points. It's tedious to have to present the same problem 
+repeatedly bit for a given end-point there is an explicit list of issues 
+that should be fixed. That's much easier to deal with.
 
 Eventually we hope that all the issues raised here will be used to fix the 
-documentation and this page can be honourably retired ;) 
+documentation and this page can be honourably retired ;)
+
+## Index
+
+### data/obs
+
+* [GET Recent observations in a region](https://github.com/ProjectBabbler/ebird-api/wiki/Errata-for-the-official-eBird-API-documentation#get-recent-observations-in-a-region)
+* [GET Recent notable observations in a region](https://github.com/ProjectBabbler/ebird-api/wiki/Errata-for-the-official-eBird-API-documentation#get-recent-notable-observations-in-a-region)
+* [GET Recent observations of a species in a region](https://github.com/ProjectBabbler/ebird-api/wiki/Errata-for-the-official-eBird-API-documentation#get-recent-observations-of-a-species-in-a-region)
+* [GET Recent nearby observations](https://github.com/ProjectBabbler/ebird-api/wiki/Errata-for-the-official-eBird-API-documentation#get-recent-nearby-observations)
+* [GET Recent nearby observations of a species](https://github.com/ProjectBabbler/ebird-api/wiki/Errata-for-the-official-eBird-API-documentation#get-recent-nearby-observations-of-a-species)
+* [GET Nearest observations of a species](https://github.com/ProjectBabbler/ebird-api/wiki/Errata-for-the-official-eBird-API-documentation#get-nearest-observations-of-a-species)
+* [GET Recent nearby notable observations](https://github.com/ProjectBabbler/ebird-api/wiki/Errata-for-the-official-eBird-API-documentation#get-recent-nearby-notable-observations)
+* [GET Historical observations on a date](https://github.com/ProjectBabbler/ebird-api/wiki/Errata-for-the-official-eBird-API-documentation#get-historical-observations-on-a-date)
+
+### product
+
+* [GET Top 100](https://github.com/ProjectBabbler/ebird-api/wiki/Errata-for-the-official-eBird-API-documentation#get-top-100)
+* [GET Checklist feed on a date](https://github.com/ProjectBabbler/ebird-api/wiki/Errata-for-the-official-eBird-API-documentation#get-checklist-feed-on-a-date)
+* [GET Recent checklists feed](https://github.com/ProjectBabbler/ebird-api/wiki/Errata-for-the-official-eBird-API-documentation#get-recent-checklists-feed)
+* [GET Region statistics on a date](https://github.com/ProjectBabbler/ebird-api/wiki/Errata-for-the-official-eBird-API-documentation#get-region-statistics-on-a-date)
+* [GET View Checklist (BETA)](https://github.com/ProjectBabbler/ebird-api/wiki/Errata-for-the-official-eBird-API-documentation#view-checkist-\(beta\))
+
+### ref/geo
+
+* [GET Adjacent Regions](https://github.com/ProjectBabbler/ebird-api/wiki/Errata-for-the-official-eBird-API-documentation#get-adjacent-regions)
+
+### ref/hotspot
+
+* [GET Hotspots in a region](https://github.com/ProjectBabbler/ebird-api/wiki/Errata-for-the-official-eBird-API-documentation#get-hotspots-in-a-region)
+* [GET Nearby hotspots](https://github.com/ProjectBabbler/ebird-api/wiki/Errata-for-the-official-eBird-API-documentation#get-nearby-hotposts)
+
+### ref/taxonomy
+
+* [GET taxonomy](https://github.com/ProjectBabbler/ebird-api/wiki/Errata-for-the-official-eBird-API-documentation#get-taxonomy)
+* [GET Taxonomic forms](https://github.com/ProjectBabbler/ebird-api/wiki/Errata-for-the-official-eBird-API-documentation#get-taxomonic-forms)
+* [GET Taxonomy versions](https://github.com/ProjectBabbler/ebird-api/wiki/Errata-for-the-official-eBird-API-documentation#get-taxonomy-versions)
+* [GET Taxonomic groups](https://github.com/ProjectBabbler/ebird-api/wiki/Errata-for-the-official-eBird-API-documentation#get-taxomonic-groups)
+
+### ref/region
+
+* [GET Hotspot info](https://github.com/ProjectBabbler/ebird-api/wiki/Errata-for-the-official-eBird-API-documentation#get-hotspot-info)
+* [GET Region info](https://github.com/ProjectBabbler/ebird-api/wiki/Errata-for-the-official-eBird-API-documentation#get-region-info)
+* [GET Sub Region list](https://github.com/ProjectBabbler/ebird-api/wiki/Errata-for-the-official-eBird-API-documentation#get-sub-region-list)
 
 ## data/obs 
 
@@ -27,8 +89,9 @@ documentation and this page can be honourably retired ;)
    names in French:
 
    ```sh
-   curl --location --request GET https://ebird.org/ws2.0/data/obs/PT-11/recent?locale=fr_XX --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
+   curl --location --request GET https://ebird.org/ws2.0/data/obs/${EBIRD_REGION1}/recent?locale=fr_XX --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
    ```
+   
    It is not clear if the first two letters are used for any locale or only 
    when the the full locale is not supported.
 
@@ -36,13 +99,13 @@ documentation and this page can be honourably retired ;)
    location code. This is not correct. The following API call works
 
    ```sh
-   curl --location --request GET https://ebird.org/ws2.0/data/obs/PT-11/recent?r=L1552824 --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
+   curl --location --request GET https://ebird.org/ws2.0/data/obs/${EBIRD_REGION1}/recent?r=${EBIRD_HOTSPOT} --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
    ```
 
    You can also add a list of regions or even countries
 
    ```sh
-   curl --location --request GET https://ebird.org/ws2.0/data/obs/PT-11/recent?r=PT-01,PT-02 --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
+   curl --location --request GET https://ebird.org/ws2.0/data/obs/${EBIRD_REGION1}/recent?r=${EBIRD_REGION2},${EBIRD_REGION3} --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
    ```
    
    NOTE: If the r parameter is given, the code in the url is ignored.
@@ -57,7 +120,7 @@ documentation and this page can be honourably retired ;)
 5. You cannot mix codes of different "levels",
 
    ```sh
-   curl --location --request GET https://ebird.org/ws2.0/data/obs/PT/recent?r=PT,PT-2 --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
+   curl --location --request GET https://ebird.org/ws2.0/data/obs/${EBIRD_COUNTRY}/recent?r=${EBIRD_COUNTRY},${EBIRD_REGION1} --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
    ```
 
    returns an error. This is not documented.
@@ -100,7 +163,7 @@ documentation and this page can be honourably retired ;)
    observations for almost the entire country. When the results 
    are printed we get the following:
 
-   ```python
+   ```sh
    ['PT-01', 'PT-02', 'PT-03', 'PT-04', 'PT-05', 
     'PT-06', 'PT-07', 'PT-08', 'PT-09', 'PT-10',
     'PT-11', 'PT-12', 'PT-13', 'PT-14', 'PT-15', 
@@ -125,13 +188,13 @@ documentation and this page can be honourably retired ;)
    location code. This is not correct. The following API call works
 
    ```sh
-   curl --location --request GET https://ebird.org/ws2.0/data/obs/PT-11/recent/notable?r=L1552824 --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
+   curl --location --request GET https://ebird.org/ws2.0/data/obs/${EBIRD_REGION1}/recent/notable?r=${EBIRD_HOTSPOT} --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
    ```
 
    You can also add a list of regions or countries
 
    ```sh
-   curl --location --request GET https://ebird.org/ws2.0/data/obs/PT-11/recent/notable?r=PT-01,PT-02 --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
+   curl --location --request GET https://ebird.org/ws2.0/data/obs/${EBIRD_REGION1}/recent/notable?r=${EBIRD_REGION2},${EBIRD_REGION3} --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
    ```
  
    If the r parameter is given the code in the url is ignored.
@@ -150,7 +213,7 @@ documentation and this page can be honourably retired ;)
 6. You cannot mix codes of different "levels",
 
    ```sh
-   curl --location --request GET https://ebird.org/ws2.0/data/obs/PT/recent/notable?r=PT,PT-2 --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
+   curl --location --request GET https://ebird.org/ws2.0/data/obs/${EBIRD_COUNTRY}/recent/notable?r=${EBIRD_COUNTRY},${EBIRD_REGION1} --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
    ```
    
    returns an error. This is not documented.
@@ -166,13 +229,13 @@ documentation and this page can be honourably retired ;)
    location code. This is not correct. The following API call works
 
    ```sh
-   curl --location --request GET https://ebird.org/ws2.0/data/obs/PT-11/recent/houspa?r=L1552824 --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
+   curl --location --request GET https://ebird.org/ws2.0/data/obs/${EBIRD_REGION1}/recent/houspa?r=${EBIRD_HOTSPOT} --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
    ```
 
    You can also add a list of regions or countries
 
    ```sh
-   curl --location --request GET https://ebird.org/ws2.0/data/obs/PT-11/recent/houspa?r=PT-01,PT-02 --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
+   curl --location --request GET https://ebird.org/ws2.0/data/obs/${EBIRD_REGION1}/recent/houspa?r=${EBIRD_REGION2},${EBIRD_REGION3} --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
    ```
    
    If the r parameter is given the code in the url is ignored.
@@ -191,7 +254,7 @@ documentation and this page can be honourably retired ;)
 6. You cannot mix codes of different "levels",
 
    ```sh
-   curl --location --request GET https://ebird.org/ws2.0/data/obs/PT/recent/houspa?r=PT,PT-2 --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
+   curl --location --request GET https://ebird.org/ws2.0/data/obs/PT/recent/houspa?r=${EBIRD_COUNTRY},${EBIRD_REGION1} --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
    ```
    
    returns an error. This is not documented.
@@ -239,13 +302,13 @@ documentation and this page can be honourably retired ;)
    location code. This is not correct. The following API call works
 
    ```sh
-   curl --location --request GET https://ebird.org/ws2.0/data/obs/PT-11/historic/2019/05/26?r=L1552824 --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
+   curl --location --request GET https://ebird.org/ws2.0/data/obs/${EBIRD_REGION1}/historic/2019/05/26?r=${EBIRD_HOTSPOT} --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
    ```
    
    You can also add a list of regions or even countries
 
    ```sh
-   curl --location --request GET https://ebird.org/ws2.0/data/obs/PT-11/historic/2019/05/26?r=PT-01,PT-02 --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
+   curl --location --request GET https://ebird.org/ws2.0/data/obs/${EBIRD_REGION1}/historic/2019/05/26?r=${EBIRD_REGION2},${EBIRD_REGION3} --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
    ```
    
    If the r parameter is given the code in the url is ignored.
@@ -305,7 +368,7 @@ documentation and this page can be honourably retired ;)
 
 ## ref/taxonomy
 
-### Get taxonomy
+### GET taxonomy
 
 1. species and cat query parameters cannot be used together, cat overrides
    species so you cannot use:
@@ -365,7 +428,7 @@ documentation and this page can be honourably retired ;)
    is raised. This is not documented.
 
    ```sh
-   curl -I --location --request GET https://ebird.org/ws2.0/ref/hotspot/info/L2635259 --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
+   curl -I --location --request GET https://ebird.org/ws2.0/ref/hotspot/info/${EBIRD_HOTSPOT} --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
    ```
    The -I argument reports any errors:
    ```sh
