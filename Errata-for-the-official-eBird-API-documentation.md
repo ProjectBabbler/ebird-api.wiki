@@ -449,6 +449,31 @@ documentation and this page can be honourably retired ;)
 
 ### GET Region info
 
-1. The region code could be more explicit: country, subnational1 or subnational2 code.
+1. This API call words for any country, subnational1, subnational2 or location code.
+   It also works for if you use 'world' or a private location. The documentation 
+   should say this explicitly.
+   
+2. If you specify the region as 'world', a country or a location then the regionNameFormat
+   query parameter always returns the same result regardless of the the value (full, detailed,
+   etc.). This should be documented.
+   
+3. If an invalid value for the regionNameFormat query parameter is given then an HTTP BAD 
+   REQUEST (400) error is returned. All errors should be documented, particularly since other 
+   requests simply return an "empty" result.
+   
+4. For the delimiter used to separate the parts of the region hierarchy it does not appear
+   to be possible to send the default value (a comma followed by a space) in the request:
+   
+   ```sh
+   curl --location --request GET "https://ebird.org/ws2.0/ref/region/info/${EBIRD_REGION1}?regionNameFormat=detailed&delim=,%20" --header "X-eBirdApiToken: s46vrls4eibf"
+   ```
+
+   The space is simply ignored, even if the order of the query parameters is changed. 
+   Bringing this point up is being rather picky but it illustrates that the query 
+   parameter may have limited use.
+   
+5. The results are always returned in JSON format. It might be worth stating that 
+   explicitly since other API calls return data in CSV format. 
+
 
 ### GET Sub Region list
