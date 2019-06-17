@@ -323,18 +323,41 @@ documentation and this page can be honourably retired ;)
 
 ### GET Top 100
 
+1. The earliest date listed is 1800 however you can use any year from 1
+   onwards and the results will be an empty list. Dates in the future
+   are also allowed. In this case an empty array is returned.
+
+   Months and days do have to be correct, including leap years.
+
 ### GET Checklist feed on a date
 
-1. The earliest date listed is 1800 however you can use any year from 0001
-   onwards and the results will be an empty list.
+1. The earliest date listed is 1800 however you can use any year from 1
+   onwards and the results will be an empty list. Dates in the future
+   are also allowed.
+
+   Months and days do have to be correct, including leap years.
 
 ### GET Recent checklists feed
 
-1. The region code may be country, subnational1, subnational2 or location but this is not mentioned.
+1. The region code may be country, subnational1, subnational2 or location 
+   but this is not mentioned.
+   
+2. There is no definition of "recent". How many days? 30?
 
 ### GET Region statistics on a date
 
+1. Years earlier than 1800 are supported but not results are returned:
+
+   ```sh
+   curl --location --request GET https://ebird.org/ws2.0/product/stats/${EBIRD_HOTSPOT}/1000/05/31 --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
+   ```
+   The year can be any after 1, including years in the future.
+   
+   Months and days do have to be correct, including leap years.
+
 ### GET View Checklist (BETA)
+
+No issues found.
 
 ## ref/geo
 
