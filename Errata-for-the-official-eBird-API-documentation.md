@@ -29,8 +29,8 @@ convenience in case you want to change them to areas you know.
 Each of the end-points are considered in isolation. Many of the issues are 
 shared by several end-points, e.g. the locale query parameter for all the
 data/obs end-points. It's tedious to have to present the same problem 
-repeatedly but that means for a given end-point there is an explicit list of 
-issues that should be fixed. That's much easier to deal with.
+repeatedly bit for a given end-point there is an explicit list of issues 
+that should be fixed. That's much easier to deal with.
 
 Eventually we hope that all the issues raised here will be used to fix the 
 documentation and this page can be honourably retired ;)
@@ -376,6 +376,19 @@ documentation and this page can be honourably retired ;)
    ```sh
    curl --location --request GET https://ebird.org/ws2.0/ref/taxonomy/ebird?cat=species&species=horlar --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
    ```
+   
+2. If a locale is not recognised then English is returned. No error is reported.
+ 
+3. As reported elsewhere only the first two letters of a locale are used. Submitting
+   fr_XX still returns species with common names in French.
+   
+4. You can give any number for the taxonomy version and no error is reported. For CSV 
+   format data the header row is returned but no records:
+   
+   ```bash
+   curl --location --request GET "https://ebird.org/ws2.0/ref/taxonomy/ebird?version=100000000" --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
+
+   ```
 
 ### GET Taxonomic forms
 
@@ -383,11 +396,18 @@ documentation and this page can be honourably retired ;)
    should be a link to the set of 6-letter species codes.
 
 2. If a code is not recognised or not 6 letters then it is returned as a result,
-   no error is reported.
+   giving the impression it was a valid species code.
+
+   ```sh
+   curl --location --request GET "https://ebird.org/ws2.0/ref/taxon/forms/xxx"  --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
+
+   ```
+   Returns, `["xxx"]`. No error is indicated.
+   
 
 ### GET Taxonomy versions
 
-1. The Accept header is not needed, data is always returned as JSON
+1. The Accept header is not needed, data is always returned as JSON.
 
 ### GET Taxonomic groups
 
@@ -416,6 +436,18 @@ documentation and this page can be honourably retired ;)
 
    If the locale is not recognised or unsupported then results are returned in
    English. No error is reported.
+   
+2. It looks like only the first two letters of a locale are considered. For
+   example giving an invalid locale, fr_XX still returns the species common
+   names in French:
+   
+   ```sh
+   curl --location --request GET https://ebird.org/ws2.0/ref/sppgroup/ebird?groupNameLocale=fr_XX --header "X-eBirdApiToken:${EBIRD_API_KEY}"
+ 
+   ```
+
+3. The results are always returned in JSON format. It might be worth stating that 
+   explicitly since other API calls return data in CSV format. 
 
 ## ref/region
 
@@ -428,7 +460,7 @@ documentation and this page can be honourably retired ;)
    is raised. This is not documented.
 
    ```sh
-   curl -I --location --request GET https://ebird.org/ws2.0/ref/hotspot/info/${EBIRD_HOTSPOT} --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
+   curl -I --location --request GET https://ebird.org/ws2.0/ref/hotspot/info/L2635259 --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
    ```
    The -I argument reports any errors:
    ```sh
@@ -445,7 +477,9 @@ documentation and this page can be honourably retired ;)
    X-Xss-Protection: 1; mode=block
    ```
    This contradicts the behaviour of other API requests where no information is returned
-   usually an empty list.
+   usually an empty result e.g. a list.
+   
+3. Data is returned only in JSON format. The documentation should state this.
 
 ### GET Region info
 
@@ -459,13 +493,13 @@ documentation and this page can be honourably retired ;)
    
 3. If an invalid value for the regionNameFormat query parameter is given then an HTTP BAD 
    REQUEST (400) error is returned. All errors should be documented, particularly since other 
-   requests simply return an "empty" result.
+   requests simply return an "empty" result if an invalid value is passed.
    
 4. For the delimiter used to separate the parts of the region hierarchy it does not appear
    to be possible to send the default value (a comma followed by a space) in the request:
    
    ```sh
-   curl --location --request GET "https://ebird.org/ws2.0/ref/region/info/${EBIRD_REGION1}?regionNameFormat=detailed&delim=,%20" --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
+   curl --location --request GET "https://ebird.org/ws2.0/ref/region/info/${EBIRD_REGION1}?regionNameFormat=detailed&delim=,%20" --header "X-eBirdApiToken: s46vrls4eibf"
    ```
 
    The space is simply ignored, even if the order of the query parameters is changed. 
@@ -474,25 +508,25 @@ documentation and this page can be honourably retired ;)
    
 5. The results are always returned in JSON format. It might be worth stating that 
    explicitly since other API calls return data in CSV format. 
-
-
+   
 ### GET Sub Region list
+
 
 1. Not all combinations of regionType and parentRegionCode are valid.
 
    Valid combinations (regionType, parentRegionCode)
-   ```sh
+   ```
    country, world
    subnational1, <county code>
    subnational2, <county code>
    subnational2, <subnational1 code>
    ```
    For other combinations the result is either an empty list:
-   ```sh
+   ```
    subnational1, world
    ```
    or an error:
-   ```sh
+   ```
    subnational1, <subnational1 code>
    ```
    This behaviour should be documented and for consistency either an empty list OR an
@@ -500,15 +534,14 @@ documentation and this page can be honourably retired ;)
    
 2. The URL showing the parameters is inaccurate:
 
-   ```bash
+   ```
    https://ebird.org/ws2.0/ref/region/list/{{regionType}}/{{parentRegionCode}}.json
    ``` 
    Should be:
-   ```bash
+   ```
    https://ebird.org/ws2.0/ref/region/list/{{regionType}}/{{parentRegionCode}}.{{fmt}}
    ``` 
    In which case the documentation for the URL Parameters should be:
    ```
    fmt (json) [json|csv] - optional suffix to specify result content type
    ```
-   
