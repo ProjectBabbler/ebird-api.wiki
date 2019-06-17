@@ -481,20 +481,20 @@ documentation and this page can be honourably retired ;)
 1. Not all combinations of regionType and parentRegionCode are valid.
 
    Valid combinations (regionType, parentRegionCode)
-   
+   ```sh
    country, world
-   subnational1, \<county code\>
-   subnational2, \<county code\>
-   subnational2, \<subnational1 code\>
-   
+   subnational1, <county code>
+   subnational2, <county code>
+   subnational2, <subnational1 code>
+   ```
    For other combinations the result is either an empty list:
-   
+   ```sh
    subnational1, world
-   
+   ```
    or an error:
-
+   ```sh
    subnational1, \<subnational1 code\>
-
+   ```
    This behaviour should be documented and for consistency either an empty list OR an
    error should be returned for ALL invalid cases.
    
