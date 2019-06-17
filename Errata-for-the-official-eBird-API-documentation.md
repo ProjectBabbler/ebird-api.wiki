@@ -340,6 +340,13 @@ documentation and this page can be honourably retired ;)
 
 ### GET Adjacent Regions
 
+1. The regionCode parameter can also be a country:
+
+   ```sh
+   curl --location --request GET https://ebird.org/ws2.0/ref/adjacent/${EBIRD_COUNTRY} --head "X-eBirdApiToken: ${EBIRD_API_KEY}"
+
+   ```
+
 ## ref/hotspot
 
 ### GET Hotspots in a region
@@ -353,6 +360,13 @@ documentation and this page can be honourably retired ;)
 
    The (14) indicates the default value is 14 (day) - the notation used for all
    other API calls. The description clearly contradicts this however.
+   
+2. The regionCode can also be a location:
+
+   ```sh
+   curl --location --request GET https://ebird.org/ws2.0/ref/hotspot/PT-11" --header "X-eBirdApiToken: s46vrls4eibf"
+
+   ```
 
 ### GET Nearby hotspots
 
@@ -365,6 +379,13 @@ documentation and this page can be honourably retired ;)
 
    The (14) indicates the default value is 14 (day) - the notation used for all
    other API calls. The description clearly contradicts this however.
+   
+2. The dist parameter is reported as having a maximum value of 50 but when dist=1000
+   is submitted the error message reports a maximum  value of 500.
+   
+   ```sh
+   curl --location --request GET "https://ebird.org/ws2.0/ref/hotspot/geo?lat=38.76&lng=-9.09&dist=1000" --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
+   ```
 
 ## ref/taxonomy
 
