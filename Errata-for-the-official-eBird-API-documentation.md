@@ -493,7 +493,7 @@ documentation and this page can be honourably retired ;)
    ```
    or an error:
    ```sh
-   subnational1, \<subnational1 code\>
+   subnational1, <subnational1 code>
    ```
    This behaviour should be documented and for consistency either an empty list OR an
    error should be returned for ALL invalid cases.
