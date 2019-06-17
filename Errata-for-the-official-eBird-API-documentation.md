@@ -465,7 +465,7 @@ documentation and this page can be honourably retired ;)
    to be possible to send the default value (a comma followed by a space) in the request:
    
    ```sh
-   curl --location --request GET "https://ebird.org/ws2.0/ref/region/info/${EBIRD_REGION1}?regionNameFormat=detailed&delim=,%20" --header "X-eBirdApiToken: s46vrls4eibf"
+   curl --location --request GET "https://ebird.org/ws2.0/ref/region/info/${EBIRD_REGION1}?regionNameFormat=detailed&delim=,%20" --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
    ```
 
    The space is simply ignored, even if the order of the query parameters is changed. 
@@ -477,3 +477,38 @@ documentation and this page can be honourably retired ;)
 
 
 ### GET Sub Region list
+
+1. Not all combinations of regionType and parentRegionCode are valid.
+
+   Valid combinations (regionType, parentRegionCode)
+   
+   country, world
+   subnational1, \<county code\>
+   subnational2, \<county code\>
+   subnational2, \<subnational1 code\>
+   
+   For other combinations the result is either an empty list:
+   
+   subnational1, world
+   
+   or an error:
+
+   subnational1, \<subnational1 code\>
+
+   This behaviour should be documented and for consistency either an empty list OR an
+   error should be returned for ALL invalid cases.
+   
+2. The URL showing the parameters is inaccurate:
+
+   ```bash
+   https://ebird.org/ws2.0/ref/region/list/{{regionType}}/{{parentRegionCode}}.json
+   ``` 
+   Should be:
+   ```bash
+   https://ebird.org/ws2.0/ref/region/list/{{regionType}}/{{parentRegionCode}}.{{fmt}}
+   ``` 
+   In which case the documentation for the URL Parameters should be:
+   ```
+   fmt (json) [json|csv] - optional suffix to specify result content type
+   ```
+   
