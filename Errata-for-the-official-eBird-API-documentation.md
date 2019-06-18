@@ -182,89 +182,51 @@ documentation and this page can be honourably retired ;)
 
 ### GET Recent notable observations in a region
 
+The same set of issues reported for "GET Recent observations in a region" 
+affect this end point as well - presumably because much of the underlying
+code is the same.
+
 1. Supports locale but not mentioned in documentation.
 
 2. States r (location) code can ONLY be used if the code the URL is also a
-   location code. This is not correct. The following API call works
+   location code. This is not correct. 
 
-   ```sh
-   curl --location --request GET https://ebird.org/ws2.0/data/obs/${EBIRD_REGION1}/recent/notable?r=${EBIRD_HOTSPOT} --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
-   ```
+3. The response format is JSON but this is not mentioned.
 
-   You can also add a list of regions or countries
+4. The 'detail' query parameter is supported but not documented.
 
-   ```sh
-   curl --location --request GET https://ebird.org/ws2.0/data/obs/${EBIRD_REGION1}/recent/notable?r=${EBIRD_REGION2},${EBIRD_REGION3} --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
-   ```
- 
-   If the r parameter is given the code in the url is ignored.
+5. You cannot mix codes of different "levels".
 
-3. If the region code or location code does not match an existing value then it
-   is ignored. No error is reported, unless it does not match the pattern,
-   e.g. using a country code of P returns an error but ZZ does not.
-
-4. The response format is JSON but this is not mentioned. The example shows JSON
-   data returned but since other API calls support JSON or CSV it is probably
-   worth explicitly saying only JSON is returned.
-
-5. The 'detail' query parameter is supported but not documented. Records can be
-   returned in either 'simple' or 'full' form.
-
-6. You cannot mix codes of different "levels",
-
-   ```sh
-   curl --location --request GET https://ebird.org/ws2.0/data/obs/${EBIRD_COUNTRY}/recent/notable?r=${EBIRD_COUNTRY},${EBIRD_REGION1} --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
-   ```
-   
-   returns an error. This is not documented.
-
-7. The documentation states that up to 10 locations can be specified. The API
+6. The documentation states that up to 10 locations can be specified. The API
    calls work just fine with more than 10 locations.
+
+7. Invalid region codes are ignored.
 
 ### GET Recent observations of a species in a region
 
+It's a similar story for this end-point also, with one addition (#8).
+
 1. Supports locale but not mentioned in documentation.
 
 2. States r (location) code can ONLY be used if the code the URL is also a
-   location code. This is not correct. The following API call works
+   location code. This is not correct. 
 
-   ```sh
-   curl --location --request GET https://ebird.org/ws2.0/data/obs/${EBIRD_REGION1}/recent/houspa?r=${EBIRD_HOTSPOT} --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
-   ```
+3. The response format is JSON but this is not mentioned.
 
-   You can also add a list of regions or countries
+4. The 'detail' query parameter is supported but not documented.
 
-   ```sh
-   curl --location --request GET https://ebird.org/ws2.0/data/obs/${EBIRD_REGION1}/recent/houspa?r=${EBIRD_REGION2},${EBIRD_REGION3} --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
-   ```
-   
-   If the r parameter is given the code in the url is ignored.
+5. You cannot mix codes of different "levels".
 
-3. If the region code or location code does not match an existing value then it
-   is ignored. No error is reported, unless it does not match the pattern,
-   e.g. using a country code of P returns an error but ZZ does not.
+6. The documentation states that up to 10 locations can be specified. The API
+   calls work just fine with more than 10 locations.
 
-4. The response format is JSON but this is not mentioned. The example shows JSON
-   data returned but since other API calls support JSON or CSV it is probably
-   worth explicitly saying only JSON is returned.
-
-5. The 'detail' query parameter is supported but not documented. Records can be
-   returned in either 'simple' or 'full' form.
-
-6. You cannot mix codes of different "levels",
-
-   ```sh
-   curl --location --request GET https://ebird.org/ws2.0/data/obs/PT/recent/houspa?r=${EBIRD_COUNTRY},${EBIRD_REGION1} --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
-   ```
-   
-   returns an error. This is not documented.
-
-7. The documentation states that up to 10 locations can be specified. The API
-   call works just fine with more than 10 locations.
+7. Invalid region codes are ignored.
 
 8. The API call DOES support the cat query parameter but it is not documented.
 
 ### GET Recent nearby observations
+
+No issues found.
 
 ### GET Recent nearby observations of a species
 
@@ -287,7 +249,7 @@ documentation and this page can be honourably retired ;)
 
    Returns records from Spain, Canada, USA, Poland, etc. etc.
 
-2. There is no support for returning records other than in English. The query
+3. There is no support for returning records other than in English. The query
    parameters locale or sppLocale are not supported.
 
 ### GET Recent nearby notable observations
