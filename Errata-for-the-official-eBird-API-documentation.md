@@ -82,7 +82,7 @@ documentation and this page can be honourably retired ;)
 
 ### GET Recent observations in a region
 
-1. Supports locale but not mentioned in documentation.
+1. Supports the query parameter 'locale' not 'sppLocale' mentioned in documentation.
 
    It looks like only the first two letters of a locale are considered. For
    example giving an invalid locale, fr_XX still returns the species common
@@ -186,14 +186,14 @@ The same set of issues reported for "GET Recent observations in a region"
 affect this end point as well - presumably because much of the underlying
 code is the same.
 
-1. Supports locale but not mentioned in documentation.
+1. Supports the query parameter 'locale' not 'sppLocale' mentioned in documentation.
 
 2. States r (location) code can ONLY be used if the code the URL is also a
    location code. This is not correct. 
 
 3. The response format is JSON but this is not mentioned.
 
-4. The 'detail' query parameter is supported but not documented.
+4. ~~The 'detail' query parameter is supported but not documented.~~ FIXED
 
 5. You cannot mix codes of different "levels".
 
@@ -206,7 +206,7 @@ code is the same.
 
 It's a similar story for this end-point also, with one addition (#8).
 
-1. Supports locale but not mentioned in documentation.
+1. Supports the query parameter 'locale' not 'sppLocale' mentioned in documentation.
 
 2. States r (location) code can ONLY be used if the code the URL is also a
    location code. This is not correct. 
@@ -241,22 +241,16 @@ No issues found.
 1. It is not clear what difference, if any, there is between this API call and
    GET recent nearby observations of a species.
 
-2. The dist parameter does not appear to be respected. The following request:
+2. ~~The dist parameter does not appear to be respected.~~ FIXED: dist is not supported.
 
-   ```sh
-   curl --location --request GET "https://ebird.org/ws2.0/data/nearest/geo/recent/barswa?lat=38.76&lng=-9.09&back=1&dist=10" --header "X-eBirdApiToken: ${EBIRD_API_KEY}"
-   ```
-
-   Returns records from Spain, Canada, USA, Poland, etc. etc.
-
-3. There is no support for returning records other than in English. The query
-   parameters locale or sppLocale are not supported.
+3. There is no support for returning records other than in English. The documentation
+   states sppLocale is supported but it is not.
 
 ### GET Recent nearby notable observations
 
 1. The locale parameter, used to select the species common name is not
    documented. Note that the query parameter is locale and not sppLocale which
-   is used Get Nearby Observations
+   is used in Get Nearby Observations
 
 ### GET Historical observations on a date
 
@@ -278,8 +272,9 @@ No issues found.
 2. If the region code or location code does not match an existing value then it
    is ignored. No error is reported.
 
-3. The query parameter locale, for selecting which language the species common
-   name will be returned in is not documented.
+3. The documentation reports that the query parameter sppLocale is used to select 
+   the language for the species common name. That is not correct, locale is the 
+   correct query parameter.
 
 ## product
 
@@ -304,7 +299,8 @@ No issues found.
 1. The region code may be country, subnational1, subnational2 or location 
    but this is not mentioned.
    
-2. There is no definition of "recent". How many days? 30?
+2. ~~There is no definition of "recent". How many days? 30?~~ UPDATED Up to the latest 200 
+   checklists are returned. "Recent" in this case depends on the dates of the checklists.
 
 ### GET Region statistics on a date
 
