@@ -14,7 +14,3 @@ and examples which you should find useful.
   documentation.
 
 - General [comments and observations](https://github.com/ProjectBabbler/ebird-api/wiki/eBird-API---comments-and-observations) about the API itself.
-
-## Recipes
-
-Code snippets which turn the basic API calls into something more useful.
