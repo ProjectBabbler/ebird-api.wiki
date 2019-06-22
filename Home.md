@@ -6,9 +6,9 @@ and examples which you should find useful.
 
 ## Documents
 
-- OpenAPI Specification is a formal description of the API that can be
-  used to generate client libraries in many different languages, python
-  included.
+- [OpenAPI Specification](https://github.com/ProjectBabbler/ebird-api/wiki/OpenAPI3-Specification) 
+  is a formal description of the API that can be used to generate client libraries in many different 
+  languages, python included.
 
 - [Errata](https://github.com/ProjectBabbler/ebird-api/wiki/Errata-for-the-official-eBird-API-documentation) corrects errors and fills in the blanks in the official API
   documentation.
