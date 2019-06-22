@@ -1,4 +1,4 @@
-You can also find the yaml file in the docs directory of the repository.
+You can also find the [yaml](https://github.com/ProjectBabbler/ebird-api/blob/master/docs/ebird-api.yaml) file in the docs directory of the repository.
 
 NOTE: This is a work-in-progress project to see how useful OpenAPI 3 (swagger) is for generating API specifications. It's not close to being finished but you might find it useful.
 ```yaml
