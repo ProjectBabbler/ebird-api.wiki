@@ -6,7 +6,7 @@ and examples which you should find useful.
 
 ## Documents
 
-- [OpenAPI Specification](https://github.com/ProjectBabbler/ebird-api/wiki/OpenAPI3-Specification) 
+- [OpenAPI Specification](https://github.com/ProjectBabbler/ebird-api/wiki/OpenAPI-3.0-Specification) 
   is a formal description of the API that can be used to generate client libraries in many different 
   languages, python included.
 
